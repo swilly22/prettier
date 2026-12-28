@@ -35,7 +35,7 @@ function printUnionType(path, options, print) {
                 );
                 return [
                   leading,
-                  isFirst ? ifBreak("| ") : "| ",
+                  isFirst ? ifBreak("|") : "| ",
                   printed,
                   trailing,
                 ];
