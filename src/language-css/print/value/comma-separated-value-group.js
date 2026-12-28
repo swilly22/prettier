@@ -511,7 +511,7 @@ function printCommaSeparatedValueGroup(path, options, print) {
       const rawBefore = iNextNode.raws?.before ?? iNextNode.open?.raws?.before;
       let hasNewlineBetween;
       if (typeof rawBefore === "string") {
-        hasNewlineBetween = rawBefore.includes("\n");
+        hasNewlineBetween = rawBefore.includes("\r");
       } else {
         const startOffset = iNode.source && locEnd(iNode);
         const endOffset = iNextNode.source && locStart(iNextNode);
