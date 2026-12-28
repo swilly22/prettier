@@ -1,0 +1,10 @@
+# Auryn test impact: per-test-file coverage. Jest's own coverage is off here (jest-light-runner runs
+# native ESM in child processes), so each test file runs alone under c8 (Node's V8 coverage -> LCOV).
+[[runner]]
+name = "jest"
+kind = "command"
+list = ".auryn/list_tests.sh"
+run = ".auryn/run_one.sh {id} {coverage_out}"
+format = "lcov"
+timeout = 600
+env = { FULL_TEST = "1" }

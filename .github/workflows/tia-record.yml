@@ -1,0 +1,40 @@
+name: TIA record (fork only)
+on:
+  push:
+    branches: [tia-cov, "plant-*"]
+permissions: {}
+jobs:
+  shard:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [s1, s2, s3, s4, s5, s6, s7, s8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: yarn
+      - run: yarn --immutable
+      - name: Auryn
+        run: |
+          python3 -m pip install -q --user uv
+          ~/.local/bin/uv venv -q "$RUNNER_TEMP/venv"
+          ~/.local/bin/uv pip install -q -p "$RUNNER_TEMP/venv" auryn-core==1.14.0
+      - name: Record
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          AURYN_EMBED=0 "$RUNNER_TEMP/venv/bin/auryn" coverage collect --jobs 4 --tests ".auryn-shards/$SHARD.txt" --save "$RUNNER_TEMP/rec/$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rec-${{ matrix.shard }}
+          path: ${{ runner.temp }}/rec/${{ matrix.shard }}
+          retention-days: 5
