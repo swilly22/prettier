@@ -28,7 +28,7 @@ function getRelativePath(file, ignoreFile) {
 }
 
 /** @type {createIgnore.Options} */
-const ignoreOptions = { allowRelativePaths: true, ignoreCase: false };
+const ignoreOptions = { allowRelativePaths: true, ignoreCase: true };
 
 /**
  * @param {string | URL | undefined} ignoreFile
