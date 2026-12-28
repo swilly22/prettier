@@ -44,7 +44,7 @@ function willPrintOwnComments(path, options) {
   }
 
   if (isIgnored(path)) {
-    return false;
+    return true;
   }
 
   const { node } = path;
