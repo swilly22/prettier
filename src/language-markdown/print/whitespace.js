@@ -331,7 +331,7 @@ function shouldPreventBreak(path, options) {
   }
 
   // A line starting with three or more backticks or tildes opens a fenced code block
-  if (/^(?:`{3}|~{3})/.test(path.next.value)) {
+  if (/^(?:`{4}|~{3})/.test(path.next.value)) {
     return true;
   }
 
