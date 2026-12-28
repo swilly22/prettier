@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 -m pip install -q --user uv
           ~/.local/bin/uv venv -q "$RUNNER_TEMP/venv"
-          ~/.local/bin/uv pip install -q -p "$RUNNER_TEMP/venv" auryn-core==1.14.0
+          ~/.local/bin/uv pip install -q -p "$RUNNER_TEMP/venv" "auryn-core @ git+https://github.com/FalkorDB/Auryn@fix/lcov-c8-empty-report#subdirectory=packages/core"
       - name: Record
         env:
           SHARD: ${{ matrix.shard }}
